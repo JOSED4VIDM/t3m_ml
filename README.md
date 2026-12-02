@@ -21,7 +21,7 @@
 | **Chatbot local** | Requiere Ollama instalado en tu equipo. | [Instalación y uso](ml_models/Chatbot/README.md) |
 | **Computer Vision** | Abre el notebook y usa una cámara local. | [Abrir notebook](ml_models/computer_vision/main.ipynb) · [Guía](ml_models/computer_vision/README.md) |
 | **Regresión lineal — CasaValor** | [Abrir aplicación web](https://casa-valor-frontend-production.up.railway.app/) · [API](https://casa-valor-production.up.railway.app/) · [Swagger](https://casa-valor-production.up.railway.app/docs) | [Ejecutar localmente](#casavalor-en-local) |
-| **Random Forest** | [Probar demo en Streamlit](https://josedavod.streamlit.app/) | [Ejecutar localmente](#demostración-random-forest) |
+| **Random Forest** | [Probar demo en Streamlit](https://dvgm3tbltkxzm9gcmrxarj.streamlit.app/) | [Ejecutar localmente](#demostración-random-forest) |
 
 ## Índice
 
@@ -141,7 +141,7 @@ python -m unittest discover -s tests -v
 
 ## Demostración Random Forest
 
-Esta demo independiente de CasaValor trabaja con un conjunto de datos sintéticos. Puedes [probarla en Streamlit](https://josedavod.streamlit.app/) o ejecutarla localmente. **No es una herramienta de diagnóstico médico.** Consulta también la [guía de Random Forest](ml_models/random_forest/README.md).
+Esta demo independiente de CasaValor trabaja con un conjunto de datos sintéticos. Puedes [probarla en Streamlit](https://dvgm3tbltkxzm9gcmrxarj.streamlit.app/) o ejecutarla localmente. **No es una herramienta de diagnóstico médico.** Consulta también la [guía de Random Forest](ml_models/random_forest/README.md).
 
 Instala sus dependencias y ejecuta Streamlit:
 
