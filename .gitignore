@@ -19,6 +19,8 @@ pip-wheel-metadata/
 *.pkl
 *.pickle
 ml_models/linear_regression/backend/price_prediction_plot.png
+ml_models/computer_vision/foto.jpg
+ml_models/computer_vision/rostros_detectados.jpg
 
 # Cachés y resultados de pruebas
 .pytest_cache/

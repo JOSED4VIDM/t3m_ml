@@ -1,33 +1,34 @@
-# 🏠 t3_ml
+# 🏠 t3m_ml
 
 <p align="center">
-  <strong>Proyectos de aprendizaje automático hechos para practicar.</strong><br>
-  CasaValor estima precios de vivienda y Random Forest muestra una clasificación experimental.
+  <strong>Proyectos interactivos de aprendizaje automático y visión por computador.</strong><br>
+  Prueba demos web o ejecuta cada ejercicio localmente con Python.
 </p>
 
 <p align="center">
-  <a href="https://github.com/josedavod97/t3_ml"><img src="https://img.shields.io/badge/GitHub-t3__ml-181717?logo=github" alt="Repositorio GitHub"></a>
+  <a href="https://github.com/JOSED4VIDM/t3m_ml"><img src="https://img.shields.io/badge/GitHub-t3m__ml-181717?logo=github" alt="Repositorio GitHub"></a>
   <img src="https://img.shields.io/badge/Python-3-blue?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Despliegue-Railway-8B5CF6" alt="Railway">
   <img src="https://img.shields.io/badge/Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
 </p>
 
-> **Aviso:** son proyectos educativos. CasaValor usa pocos datos de ejemplo y Random Forest utiliza datos médicos sintéticos; ninguno debe usarse para tomar decisiones reales.
+> **Aviso:** son proyectos de práctica. CasaValor usa pocos datos de ejemplo y Random Forest utiliza datos médicos sintéticos; ninguno debe usarse para tomar decisiones reales.
 
-## Enlaces del proyecto
+## Prueba los proyectos
 
-| Proyecto | Enlace |
-|---|---|
-| CasaValor — aplicación web | [Abrir aplicación](https://casa-valor-frontend-production.up.railway.app/) |
-| CasaValor — API | [Abrir API](https://casa-valor-production.up.railway.app/) |
-| Documentación de la API | [Abrir Swagger](https://casa-valor-production.up.railway.app/docs) |
-| Demostración Random Forest | [Abrir en Streamlit](https://josedavod.streamlit.app/) |
-| Código fuente | [Ver repositorio en GitHub](https://github.com/josedavod97/t3_ml) |
+| Ejercicio | Probar | Ejecutar o consultar |
+|---|---|---|
+| **Chatbot local** | Requiere Ollama instalado en tu equipo. | [Instalación y uso](ml_models/Chatbot/README.md) |
+| **Computer Vision** | Abre el notebook y usa una cámara local. | [Abrir notebook](ml_models/computer_vision/main.ipynb) · [Guía](ml_models/computer_vision/README.md) |
+| **Regresión lineal — CasaValor** | [Abrir aplicación web](https://casa-valor-frontend-production.up.railway.app/) · [API](https://casa-valor-production.up.railway.app/) · [Swagger](https://casa-valor-production.up.railway.app/docs) | [Ejecutar localmente](#casavalor-en-local) |
+| **Random Forest** | [Probar demo en Streamlit](https://josedavod.streamlit.app/) | [Ejecutar localmente](#demostración-random-forest) |
 
 ## Índice
 
 - [Proyectos](#proyectos)
 - [CasaValor en local](#casavalor-en-local)
+- [Chatbot en local](#chatbot-en-local)
+- [Computer Vision en local](#computer-vision-en-local)
 - [API](#api)
 - [Pruebas](#pruebas)
 - [Demostración Random Forest](#demostración-random-forest)
@@ -40,14 +41,16 @@
 |---|---|---|
 | **CasaValor** | Estima el precio de una vivienda a partir de su área. | FastAPI, Flask, scikit-learn, Docker |
 | **Random Forest** | Clasifica datos médicos sintéticos en una interfaz interactiva. | Streamlit, scikit-learn, Plotly |
+| **Computer Vision** | Detección de rostros en imágenes y cámara en vivo con OpenCV. | OpenCV, Jupyter |
+| **Chatbot** | Asistente conversacional con un modelo de lenguaje local, sin API externa. | Flask, Ollama |
 
 ## CasaValor en local
 
 Los siguientes pasos son para Windows y PowerShell. Desde la carpeta raíz, crea el entorno e instala las dependencias:
 
 ```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r ml_models\linear_regression\backend\requirements.txt -r ml_models\linear_regression\frontend\requirements.txt
 ```
 
@@ -70,6 +73,35 @@ python -m flask --app ml_models.linear_regression.frontend.main run --host 127.0
 | Aplicación web | <http://127.0.0.1:5000> |
 | API | <http://127.0.0.1:8000> |
 | Swagger | <http://127.0.0.1:8000/docs> |
+
+## Chatbot en local
+
+El chatbot usa Ollama para generar respuestas en tu equipo, sin clave de API ni proveedor externo. Primero instala Ollama desde <https://ollama.com/download/windows> y descarga el modelo:
+
+```powershell
+ollama pull qwen2.5:3b
+```
+
+Luego, desde la raíz del repositorio, instala las dependencias y ejecuta:
+
+```powershell
+python -m pip install -r ml_models\Chatbot\requirements.txt
+python ml_models\Chatbot\app.py
+```
+
+Abre <http://127.0.0.1:5001>. Consulta [la documentación del chatbot](ml_models/Chatbot/README.md) para más detalles. El historial se guarda en el navegador y los mensajes se procesan localmente con Ollama.
+
+## Computer Vision en local
+
+Este ejercicio detecta rostros frontales en imágenes y desde la cámara, dibujando recuadros verdes. No identifica a las personas.
+
+Instala las dependencias desde la raíz del repositorio:
+
+```powershell
+python -m pip install -r ml_models\computer_vision\requirements.txt
+```
+
+Abre [`main.ipynb`](ml_models/computer_vision/main.ipynb) en VS Code, selecciona el kernel `.venv` y ejecuta la celda **Cámara en vivo: detección de rostros**. Presiona **Q** en la ventana de cámara para salir. Consulta la [guía de Computer Vision](ml_models/computer_vision/README.md) si necesitas ayuda.
 
 ## API
 
@@ -109,7 +141,7 @@ python -m unittest discover -s tests -v
 
 ## Demostración Random Forest
 
-Esta demo es independiente de CasaValor. Trabaja con un conjunto de datos sintéticos y **no es una herramienta de diagnóstico médico**.
+Esta demo independiente de CasaValor trabaja con un conjunto de datos sintéticos. Puedes [probarla en Streamlit](https://josedavod.streamlit.app/) o ejecutarla localmente. **No es una herramienta de diagnóstico médico.** Consulta también la [guía de Random Forest](ml_models/random_forest/README.md).
 
 Instala sus dependencias y ejecuta Streamlit:
 
@@ -164,11 +196,24 @@ docker build -t casa-valor-frontend .\ml_models\linear_regression\frontend
 ## Estructura
 
 ```text
-t3_ml/
+t3m_ml/
 ├── main.py
 ├── README.md
 ├── requirements.txt
 ├── ml_models/
+│   ├── computer_vision/
+│   │   ├── haarcascade_frontalface_alt.xml
+│   │   ├── main.ipynb
+│   │   ├── README.md
+│   │   └── requirements.txt
+│   ├── Chatbot/
+│   │   ├── app.py
+│   │   ├── index.html
+│   │   ├── README.md
+│   │   ├── requirements.txt
+│   │   └── static/
+│   │       ├── app.js
+│   │       └── style.css
 │   ├── linear_regression/
 │   │   ├── backend/
 │   │   │   ├── Dockerfile
@@ -187,10 +232,12 @@ t3_ml/
 │       ├── 2.Entrenar_modelo.py
 │       ├── 3.Predecir_enfermedad.py
 │       ├── model_utils.py
+│       ├── README.md
 │       ├── requirements.txt
 │       └── data/
 └── tests/
     ├── test_api.py
+    ├── test_chatbot.py
     ├── test_frontend.py
     └── test_random_forest_model.py
 ```

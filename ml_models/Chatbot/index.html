@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Asistente conversacional con inteligencia artificial."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Chatbot</title>
+    <link rel="stylesheet" href="./static/style.css" />
+    <script src="./static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Conversaciones">
+        <div class="sidebar-header">
+          <a class="brand" href="/" aria-label="Chatbot, inicio">
+            <span class="brand-icon" aria-hidden="true">✳</span>
+            <span>Chatbot</span>
+          </a>
+          <button
+            id="close-sidebar"
+            class="icon-button mobile-only"
+            type="button"
+            aria-label="Cerrar menú"
+          >×</button>
+        </div>
+        <button id="new-chat" class="new-chat" type="button">
+          <span aria-hidden="true">＋</span>
+          <span>Nuevo chat</span>
+        </button>
+        <p class="sidebar-label">Tus chats</p>
+        <nav id="chat-list" class="chat-list" aria-label="Historial de chats"></nav>
+        <div class="sidebar-footer">
+          <div class="account-avatar" aria-hidden="true">T</div>
+          <div class="account-copy">
+            <strong>Tu asistente</strong>
+            <span>Modelo local</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button
+            id="open-sidebar"
+            class="icon-button mobile-only"
+            type="button"
+            aria-label="Abrir menú"
+          >☰</button>
+          <div class="model-name">Chatbot <span>⌄</span></div>
+          <div class="topbar-spacer"></div>
+          <span class="privacy-label"><span class="privacy-dot"></span> Historial local</span>
+        </header>
+
+        <section id="conversation" class="conversation" aria-live="polite">
+          <div id="welcome" class="welcome">
+            <div class="welcome-mark" aria-hidden="true">✳</div>
+            <h1>¿En qué puedo ayudarte?</h1>
+            <p>Pregúntame algo o elige una sugerencia para empezar.</p>
+            <div class="suggestions">
+              <button class="suggestion" type="button" data-prompt="Ayúdame a redactar un correo profesional">
+                <span class="suggestion-icon" aria-hidden="true">↗</span>
+                <span><strong>Redactar</strong><small>Escribe un correo claro y profesional</small></span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Explícame un tema complejo con un ejemplo sencillo">
+                <span class="suggestion-icon" aria-hidden="true">⌕</span>
+                <span><strong>Aprender</strong><small>Entiende un tema paso a paso</small></span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Ayúdame a pensar ideas para un proyecto">
+                <span class="suggestion-icon" aria-hidden="true">✧</span>
+                <span><strong>Idear</strong><small>Encuentra nuevas ideas y enfoques</small></span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Ayúdame a resolver un problema de programación">
+                <span class="suggestion-icon" aria-hidden="true">{ }</span>
+                <span><strong>Programar</strong><small>Revisa código y resuelve problemas</small></span>
+              </button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+        </section>
+
+        <div class="composer-area">
+          <div id="error-message" class="error-message" role="alert" hidden></div>
+          <form id="composer" class="composer">
+            <label class="sr-only" for="message-input">Escribe tu mensaje</label>
+            <textarea
+              id="message-input"
+              name="message"
+              rows="1"
+              maxlength="8000"
+              placeholder="Escribe un mensaje..."
+              autocomplete="off"
+              required
+            ></textarea>
+            <div class="composer-bottom">
+              <span class="composer-note">Las respuestas pueden contener errores. Verifica la información importante.</span>
+              <button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje">
+                <span aria-hidden="true">↑</span>
+              </button>
+            </div>
+          </form>
+          <p class="privacy-note">Tu historial se guarda en este navegador. Tus mensajes se procesan con Ollama en tu equipo y no salen a servicios externos.</p>
+        </div>
+      </main>
+    </div>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  </body>
+</html>
