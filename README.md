@@ -19,7 +19,7 @@
 | Ejercicio | Probar | Ejecutar o consultar |
 |---|---|---|
 | **Chatbot local** | Requiere Ollama instalado en tu equipo. | [Instalación y uso](ml_models/Chatbot/README.md) |
-| **Computer Vision** | Abre el notebook y usa una cámara local. | [Abrir notebook](ml_models/computer_vision/main.ipynb) · [Guía](ml_models/computer_vision/README.md) |
+| **Computer Vision** | Detección facial en cámara local o desde el navegador. | [App web y despliegue](ml_models/computer_vision/README.md) · [Abrir notebook](ml_models/computer_vision/main.ipynb) |
 | **Regresión lineal — CasaValor** | [Abrir aplicación web](https://casa-valor-frontend-production.up.railway.app/) · [API](https://casa-valor-production.up.railway.app/) · [Swagger](https://casa-valor-production.up.railway.app/docs) | [Ejecutar localmente](#casavalor-en-local) |
 | **Random Forest** | [Probar demo en Streamlit](https://dvgm3tbltkxzm9gcmrxarj.streamlit.app/) | [Ejecutar localmente](#demostración-random-forest) |
 
@@ -93,12 +93,12 @@ Abre <http://127.0.0.1:5001>. Consulta [la documentación del chatbot](ml_models
 
 ## Computer Vision en local
 
-Este ejercicio detecta rostros frontales en imágenes y desde la cámara, dibujando recuadros verdes. No identifica a las personas.
+Este ejercicio detecta rostros frontales en imágenes y desde la cámara, dibujando recuadros verdes. No identifica a las personas. Para desplegar la cámara en el navegador, sigue la [guía de la app web](ml_models/computer_vision/README.md).
 
 Instala las dependencias desde la raíz del repositorio:
 
 ```powershell
-python -m pip install -r ml_models\computer_vision\requirements.txt
+python -m pip install -r ml_models\computer_vision\requirements_local.txt
 ```
 
 Abre [`main.ipynb`](ml_models/computer_vision/main.ipynb) en VS Code, selecciona el kernel `.venv` y ejecuta la celda **Cámara en vivo: detección de rostros**. Presiona **Q** en la ventana de cámara para salir. Consulta la [guía de Computer Vision](ml_models/computer_vision/README.md) si necesitas ayuda.
